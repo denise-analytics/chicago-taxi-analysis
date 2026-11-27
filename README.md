@@ -1,71 +1,8 @@
-# Análise de Corridas de Táxi em Chicago
+# Chicago Taxi — Análise de demanda e condições climáticas
 
-## Visão geral
+Análise de corridas de táxi em Chicago para identificar padrões de demanda, empresas com maior volume de viagens, destinos mais procurados e a associação entre as condições climáticas e a duração dos trajetos.
 
-Este projeto apresenta uma análise de corridas de táxi em Chicago para identificar padrões de demanda, empresas com maior volume de viagens, bairros mais procurados e o impacto das condições climáticas na duração dos trajetos.
-
-O estudo combina dados obtidos por consultas SQL com análise exploratória, visualizações e teste estatístico em Python.
-
-## Objetivos
-
-- Identificar as empresas com maior volume de corridas.
-- Analisar a distribuição das viagens entre as empresas.
-- Identificar os bairros mais procurados como destino.
-- Avaliar a importância do Aeroporto Internacional O'Hare.
-- Comparar a duração das viagens em diferentes condições climáticas.
-- Verificar estatisticamente se o clima afeta a duração das corridas.
-- Elaborar recomendações para planejamento operacional.
-
-## Dados analisados
-
-A análise utiliza três conjuntos de dados resultantes de consultas SQL.
-
-### Corridas por empresa
-
-O arquivo `project_sql_result_01.csv` contém **64 empresas de táxi**:
-
-| Variável | Descrição |
-|---|---|
-| `company_name` | Nome da empresa de táxi |
-| `trips_amount` | Quantidade de corridas realizadas |
-
-Os dados representam as corridas realizadas entre 15 e 16 de novembro de 2017.
-
-### Corridas por bairro
-
-O arquivo `project_sql_result_04.csv` contém informações sobre **94 bairros de Chicago**:
-
-| Variável | Descrição |
-|---|---|
-| `dropoff_location_name` | Bairro de destino |
-| `average_trips` | Média de corridas finalizadas no bairro |
-
-### Corridas e condições climáticas
-
-O arquivo `project_sql_result_07.csv` contém **1.068 viagens** realizadas aos sábados entre o bairro Loop e o Aeroporto Internacional O'Hare:
-
-| Variável | Descrição |
-|---|---|
-| `start_ts` | Data e hora do início da corrida |
-| `weather_conditions` | Condição climática classificada como `Good` ou `Bad` |
-| `duration_seconds` | Duração da corrida em segundos |
-
-## Metodologia
-
-O projeto foi desenvolvido nas seguintes etapas:
-
-1. extração e agregação dos dados por meio de consultas SQL;
-2. coleta dos registros meteorológicos de uma tabela HTML;
-3. importação dos resultados para o Python;
-4. inspeção da estrutura e dos tipos de dados;
-5. verificação de valores ausentes;
-6. identificação das empresas com maior volume de corridas;
-7. seleção dos dez bairros mais procurados;
-8. criação de visualizações;
-9. separação das viagens por condição climática;
-10. comparação da duração média das corridas;
-11. realização de teste estatístico;
-12. elaboração de conclusões e recomendações.
+O projeto combina consultas SQL, web scraping, análise exploratória, visualizações e testes estatísticos em Python para apoiar decisões de planejamento operacional e logística.
 
 ## Principais resultados
 
@@ -73,35 +10,74 @@ O projeto foi desenvolvido nas seguintes etapas:
 |---|---:|
 | Empresas analisadas | 64 |
 | Bairros analisados | 94 |
-| Empresa com mais corridas | Flash Cab |
+| Empresa com maior volume de corridas | Flash Cab |
 | Corridas da Flash Cab | 19.558 |
 | Bairro com maior média de corridas | Loop |
 | Média de corridas no Loop | 10.727,47 |
-| Viagens entre Loop e O'Hare | 1.068 |
-| Viagens com clima bom | 888 |
-| Viagens com clima ruim | 180 |
+| Registros de viagens entre Loop e O'Hare | 1.068 |
 | Duração média com clima bom | 1.999,68 segundos |
 | Duração média com clima ruim | 2.427,21 segundos |
-| Resultado do teste | Diferença significativa |
+| Diferença relativa entre as médias | 21,38% |
 
-## Empresas de táxi
+Nos sábados analisados, as viagens entre o Loop e o Aeroporto Internacional O'Hare realizadas em condições climáticas ruins apresentaram duração média aproximadamente 7,13 minutos superior àquelas realizadas em condições climáticas boas.
 
-A **Flash Cab** apresentou o maior volume, com **19.558 corridas** no período analisado.
+A diferença permaneceu estatisticamente significativa após a exclusão dos registros repetidos em uma análise de sensibilidade.
 
-Na sequência, destacaram-se:
+**Os resultados indicam uma associação entre as condições climáticas e a duração das viagens, sem comprovar uma relação de causa e efeito.**
 
-1. **Taxi Affiliation Services** — 11.422 corridas;
-2. **Medallion Leasing** — 10.367 corridas;
-3. **Yellow Cab** — 9.888 corridas;
-4. **Taxi Affiliation Service Yellow** — 9.299 corridas.
+## Materiais do projeto
 
-A diferença entre a Flash Cab e as empresas seguintes indica uma distribuição desigual do volume de corridas.
+- [Notebook — análise completa](notebooks/chicago_taxi_analysis.ipynb)
+- [Consultas SQL](sql/queries.sql)
+- [Script — coleta dos dados meteorológicos](scripts/weather_scraping.py)
+- [Bases de dados](data/)
 
-Entretanto, os dados representam apenas dois dias de operação. Por isso, o resultado não deve ser interpretado isoladamente como participação permanente de mercado.
+## Dados e preparação
+
+A análise utiliza três conjuntos de dados resultantes de consultas SQL, além de uma coleta complementar de registros meteorológicos de uma tabela HTML.
+
+| Arquivo | Conteúdo |
+|---|---|
+| `project_sql_result_01.csv` | Volume de corridas de 64 empresas de táxi |
+| `project_sql_result_04.csv` | Média de corridas por destino em 94 bairros |
+| `project_sql_result_07.csv` | 1.068 registros de viagens entre Loop e O'Hare |
+
+Os dados das empresas correspondem aos dias 15 e 16 de novembro de 2017. As médias por bairro abrangem novembro de 2017, enquanto a análise climática considera viagens realizadas aos sábados entre o Loop e O'Hare.
+
+A preparação e a análise incluem:
+
+- Extração e agregação dos dados por meio de consultas SQL.
+- Coleta complementar de informações meteorológicas por web scraping.
+- Inspeção da estrutura e dos tipos de dados.
+- Verificação de valores ausentes e registros repetidos.
+- Análise da distribuição das corridas por empresa e destino.
+- Criação de visualizações.
+- Comparação da duração das viagens por condição climática.
+- Aplicação de teste estatístico e análise de sensibilidade.
+
+Na base de viagens entre Loop e O'Hare, foram identificados 197 registros repetidos, correspondentes a 18,45% das observações.
+
+Como não existe um identificador único de corrida, não é possível confirmar se esses registros representam duplicações indevidas ou viagens distintas com características idênticas.
+
+Todos os registros foram preservados na análise principal para evitar a exclusão indevida de observações legítimas.
+
+## Distribuição das corridas por empresa
+
+As cinco empresas com maior volume de corridas no período analisado foram:
+
+| Empresa | Corridas |
+|---|---:|
+| Flash Cab | 19.558 |
+| Taxi Affiliation Services | 11.422 |
+| Medallion Leasin | 10.367 |
+| Yellow Cab | 9.888 |
+| Taxi Affiliation Service Yellow | 9.299 |
+
+A Flash Cab apresentou o maior volume de corridas, evidenciando uma distribuição desigual das viagens entre as empresas.
+
+Como os dados representam apenas dois dias de operação, os resultados não devem ser interpretados como participação permanente de mercado.
 
 ## Bairros mais procurados
-
-Os bairros com maior média de corridas como destino foram:
 
 | Bairro | Média de corridas |
 |---|---:|
@@ -113,144 +89,142 @@ Os bairros com maior média de corridas como destino foram:
 
 O Loop apresentou a maior média de corridas, seguido por River North e Streeterville.
 
-Esses bairros possuem forte atividade comercial, turística e hoteleira. A presença de O'Hare entre os principais destinos também demonstra a relevância do aeroporto para a demanda por transporte.
+A concentração de viagens nesses bairros é compatível com a presença de atividades comerciais, turísticas e hoteleiras. O'Hare também se destacou entre os principais destinos, indicando a relevância do aeroporto para a demanda por transporte no período analisado.
 
-## Impacto das condições climáticas
+## Associação entre condições climáticas e duração das viagens
 
-Foram analisadas **1.068 viagens** realizadas aos sábados entre o Loop e o Aeroporto Internacional O'Hare:
+Para comparar a duração média das viagens, foi utilizado o teste t de Welch para duas amostras independentes, com nível de significância de 5%.
 
-| Condição | Viagens | Duração média |
-|---|---:|---:|
-| Clima bom | 888 | 1.999,68 segundos |
-| Clima ruim | 180 | 2.427,21 segundos |
-
-Em condições climáticas ruins, as viagens duraram, em média, aproximadamente **427,53 segundos a mais**, equivalentes a cerca de **7,1 minutos**.
-
-Esse resultado sugere que chuva e tempestades podem aumentar o tempo necessário para concluir o trajeto.
-
-## Teste estatístico
-
-Foi utilizado um teste t para duas amostras independentes, sem assumir igualdade entre as variâncias, considerando nível de significância de **5%**.
+O teste permite comparar as médias sem assumir igualdade entre as variâncias populacionais e admite grupos com tamanhos amostrais diferentes.
 
 As hipóteses avaliadas foram:
 
-- **H₀:** a duração média das viagens é igual em condições climáticas boas e ruins;
+- **H₀:** a duração média das viagens é igual em condições climáticas boas e ruins.
 - **H₁:** a duração média das viagens é diferente entre as condições climáticas.
 
-O teste apresentou:
+| Indicador | Clima bom | Clima ruim |
+|---|---:|---:|
+| Registros | 888 | 180 |
+| Duração média (segundos) | 1.999,68 | 2.427,21 |
 
-```text
-Estatística t = -7,19
-Valor-p = 6,74 × 10⁻¹²
-```
+O teste apresentou estatística t de aproximadamente -7,19 e valor-p de 6,74 × 10⁻¹².
 
-Como o valor-p foi muito inferior a 0,05, a hipótese nula foi rejeitada.
+A hipótese nula foi rejeitada ao nível de significância de 5%. Nos dados analisados, as viagens realizadas em condições climáticas ruins apresentaram maior duração média.
 
-Há evidência estatística de diferença na duração média das viagens entre condições climáticas boas e ruins. Nos dados analisados, as viagens realizadas em condições ruins apresentaram maior duração média.
+A interpretação estatística deve considerar as limitações dos dados observacionais e a hipótese de independência entre as observações.
 
-## Recomendação de negócio
+## Análise de sensibilidade
 
-Recomenda-se considerar as condições meteorológicas no planejamento das viagens entre o Loop e o Aeroporto Internacional O'Hare.
+Para avaliar a influência dos registros repetidos, foi realizado um cenário alternativo com a exclusão desses registros e a reaplicação do teste t de Welch.
 
-Em períodos de chuva ou tempestade, a operação pode:
+| Indicador | Análise principal | Cenário alternativo |
+|---|---:|---:|
+| Total de registros | 1.068 | 871 |
+| Registros com clima bom | 888 | 723 |
+| Registros com clima ruim | 180 | 148 |
+| Duração média com clima bom (s) | 1.999,68 | 2.032,25 |
+| Duração média com clima ruim (s) | 2.427,21 | 2.409,23 |
+| Diferença relativa entre as médias | 21,38% | 18,55% |
+| Estatística t | -7,19 | -5,53 |
+| Valor-p | 6,74 × 10⁻¹² | 9,13 × 10⁻⁸ |
+| Decisão estatística | Rejeição de H₀ | Rejeição de H₀ |
 
-- incorporar uma margem adicional nas estimativas de chegada;
-- orientar passageiros sobre possíveis atrasos;
-- ajustar a disponibilidade de veículos;
-- acompanhar áreas com maior demanda;
-- monitorar continuamente o desempenho das rotas.
+A diferença entre as médias permaneceu estatisticamente significativa nos dois cenários, indicando que a conclusão se manteve diante do tratamento alternativo dos registros repetidos.
 
-Loop, River North, Streeterville, West Loop e O'Hare devem receber atenção especial por concentrarem maior demanda como destino.
+A análise principal foi preservada como referência, pois não é possível confirmar a natureza desses registros.
 
-As decisões operacionais também devem considerar trânsito, horário, distância, eventos locais e disponibilidade de veículos.
+## Limitações e recomendações
 
-## Limitações
+Os resultados devem ser interpretados considerando as seguintes limitações:
 
 - Os dados das empresas abrangem apenas dois dias de novembro de 2017.
-- As médias por bairro representam somente o mês de novembro de 2017.
-- O teste climático considera apenas viagens realizadas aos sábados entre Loop e O'Hare.
-- A quantidade de viagens com clima ruim é menor que a de viagens com clima bom.
+- As médias por bairro representam somente novembro de 2017.
+- A análise climática considera exclusivamente viagens realizadas aos sábados entre Loop e O'Hare.
+- Os grupos climáticos possuem tamanhos amostrais diferentes.
+- A ausência de um identificador único impede a confirmação da natureza dos registros repetidos.
+- A possível dependência entre viagens realizadas em horários próximos não foi avaliada.
 - A base não contém informações detalhadas sobre trânsito, distância ou eventos locais.
-- A diferença estatística não comprova isoladamente uma relação causal.
+- A natureza observacional dos dados não permite estabelecer causalidade.
 - Os resultados históricos podem não representar o comportamento atual do mercado.
 
-## Tecnologias utilizadas
+Com base nos resultados, recomenda-se:
 
-- SQL
-- Python
-- Pandas
-- Matplotlib
-- SciPy
-- Requests
-- Beautiful Soup
-- Jupyter Notebook
+- Considerar as condições meteorológicas no planejamento das viagens entre Loop e O'Hare.
+- Incorporar margens adicionais nas estimativas de chegada em condições climáticas adversas.
+- Orientar passageiros sobre possíveis atrasos.
+- Monitorar a demanda nos bairros com maior volume de corridas.
+- Ajustar a disponibilidade de veículos conforme os padrões de demanda observados.
+- Acompanhar continuamente o desempenho das rotas.
 
-## Estrutura do repositório
+Antes da implementação de mudanças permanentes, recomenda-se validar os padrões identificados com dados mais recentes e períodos de observação mais amplos.
 
-```text
-chicago-taxi-analysis/
-├── data/
-│   ├── project_sql_result_01.csv
-│   ├── project_sql_result_04.csv
-│   └── project_sql_result_07.csv
-├── notebooks/
-│   └── chicago_taxi_analysis.ipynb
-├── scripts/
-│   └── weather_scraping.py
-├── sql/
-│   └── queries.sql
-├── .gitignore
-├── README.md
-└── requirements.txt
-```
+## Arquivos principais
 
-## Como executar o projeto
+| Caminho | Conteúdo |
+|---|---|
+| `notebooks/chicago_taxi_analysis.ipynb` | Preparação, análise exploratória, visualizações, teste estatístico e análise de sensibilidade |
+| `sql/queries.sql` | Consultas SQL disponíveis e documentação da consulta ausente |
+| `scripts/weather_scraping.py` | Coleta de registros meteorológicos de uma tabela HTML |
+| `data/` | Arquivos CSV utilizados pelo notebook |
+| `requirements.txt` | Dependências necessárias para execução do projeto |
+
+## Reprodução da análise
 
 1. Clone o repositório:
 
-```bash
-git clone https://github.com/denise-analytics/chicago-taxi-analysis.git
-```
+   ```bash
+   git clone https://github.com/denise-analytics/chicago-taxi-analysis.git
+   ```
 
-2. Acesse a pasta:
+2. Acesse a pasta do projeto:
 
-```bash
-cd chicago-taxi-analysis
-```
+   ```bash
+   cd chicago-taxi-analysis
+   ```
 
 3. Instale as dependências:
 
-```bash
-pip install -r requirements.txt
-```
+   ```bash
+   pip install -r requirements.txt
+   ```
 
-4. Para executar a coleta dos dados meteorológicos:
+4. Acesse a pasta do notebook:
+
+   ```bash
+   cd notebooks
+   ```
+
+5. Inicie o Jupyter Notebook:
+
+   ```bash
+   jupyter notebook
+   ```
+
+6. Abra `chicago_taxi_analysis.ipynb` e execute as células na ordem, a partir de um kernel reiniciado.
+
+### Coleta dos dados meteorológicos
+
+A partir da pasta principal do projeto, execute:
 
 ```bash
 python scripts/weather_scraping.py
 ```
 
-5. Entre na pasta do notebook:
+Essa etapa é opcional e depende da disponibilidade da fonte externa. O notebook utiliza os arquivos CSV disponibilizados no repositório e pode ser executado independentemente do script de coleta.
 
-```bash
-cd notebooks
-```
+### Consultas SQL
 
-6. Inicie o Jupyter Notebook:
+O arquivo `sql/queries.sql` reúne as consultas disponíveis utilizadas no desenvolvimento do projeto.
 
-```bash
-jupyter notebook
-```
+O banco de dados relacional original e a consulta referente às médias de corridas por bairro não estão disponíveis no repositório, impedindo a reprodução integral da etapa de extração SQL.
 
-Abra `chicago_taxi_analysis.ipynb` e execute as células na ordem apresentada.
+Os arquivos CSV disponibilizados na pasta `data/` permitem reproduzir a análise exploratória, as visualizações, os testes estatísticos e a análise de sensibilidade em Python.
 
-## Arquivos principais
+## Tecnologias
 
-- [Análise completa em Jupyter Notebook](notebooks/chicago_taxi_analysis.ipynb)
-- [Consultas SQL](sql/queries.sql)
-- [Coleta dos dados meteorológicos](scripts/weather_scraping.py)
+SQL (PostgreSQL) · Python · Pandas · Matplotlib · SciPy · Requests · Beautiful Soup · Jupyter Notebook
 
-## Autora
+## Autoria
 
-**Denise Duarte**  
-Analista de Dados Júnior | Python | SQL | Excel | Power BI
+Denise Duarte  
+[GitHub — denise-analytics](https://github.com/denise-analytics)

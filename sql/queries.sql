@@ -122,3 +122,13 @@ WHERE
     AND EXTRACT(DOW FROM t.start_ts) = 6
 ORDER BY
     t.trip_id;
+
+-- ============================================================
+-- 7. Média de corridas por bairro de destino
+-- Base utilizada: project_sql_result_04.csv
+-- ============================================================
+
+-- Os resultados desta análise foram disponibilizados em CSV.
+-- A consulta SQL original não está incluída neste repositório.
+-- A análise exploratória desses dados é realizada no notebook
+-- notebooks/chicago_taxi_analysis.ipynb.
