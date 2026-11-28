@@ -124,11 +124,11 @@ ORDER BY
     t.trip_id;
 
 -- ============================================================
--- 7. Média de corridas por bairro de destino
+-- Fonte complementar: média de corridas por bairro de destino
 -- Base utilizada: project_sql_result_04.csv
 -- ============================================================
 
--- Os resultados desta análise foram disponibilizados em CSV.
--- A consulta SQL original não está incluída neste repositório.
+-- Os dados agregados por bairro foram disponibilizados em CSV
+-- como fonte complementar à análise.
 -- A análise exploratória desses dados é realizada no notebook
 -- notebooks/chicago_taxi_analysis.ipynb.

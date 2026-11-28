@@ -34,7 +34,7 @@ A diferença permaneceu estatisticamente significativa após a exclusão dos reg
 
 ## Dados e preparação
 
-A análise utiliza três conjuntos de dados resultantes de consultas SQL, além de uma coleta complementar de registros meteorológicos de uma tabela HTML.
+A análise utiliza três arquivos CSV: dois resultantes de consultas SQL e um conjunto complementar de dados agregados por bairro de destino, além de uma coleta de registros meteorológicos de uma tabela HTML.
 
 | Arquivo | Conteúdo |
 |---|---|
@@ -163,7 +163,7 @@ Antes da implementação de mudanças permanentes, recomenda-se validar os padr�
 | Caminho | Conteúdo |
 |---|---|
 | `notebooks/chicago_taxi_analysis.ipynb` | Preparação, análise exploratória, visualizações, teste estatístico e análise de sensibilidade |
-| `sql/queries.sql` | Consultas SQL disponíveis e documentação da consulta ausente |
+| `sql/queries.sql` | Seis consultas SQL executadas em PostgreSQL e documentação da fonte complementar de dados |
 | `scripts/weather_scraping.py` | Coleta de registros meteorológicos de uma tabela HTML |
 | `data/` | Arquivos CSV utilizados pelo notebook |
 | `requirements.txt` | Dependências necessárias para execução do projeto |
@@ -214,11 +214,13 @@ Essa etapa é opcional e depende da disponibilidade da fonte externa. O notebook
 
 ### Consultas SQL
 
-O arquivo `sql/queries.sql` reúne as consultas disponíveis utilizadas no desenvolvimento do projeto.
+O arquivo `sql/queries.sql` reúne as seis consultas desenvolvidas e executadas em PostgreSQL.
 
-O banco de dados relacional original e a consulta referente às médias de corridas por bairro não estão disponíveis no repositório, impedindo a reprodução integral da etapa de extração SQL.
+O banco de dados relacional original não foi disponibilizado para download. Dessa forma, a reexecução das consultas SQL depende do acesso à base original.
 
-Os arquivos CSV disponibilizados na pasta `data/` permitem reproduzir a análise exploratória, as visualizações, os testes estatísticos e a análise de sensibilidade em Python.
+O arquivo `project_sql_result_04.csv` foi disponibilizado como fonte complementar de dados agregados por bairro de destino.
+
+Os três arquivos CSV incluídos na pasta `data/` permitem reproduzir a análise exploratória, as visualizações, os testes estatísticos e a análise de sensibilidade em Python, independentemente do acesso ao banco de dados original.
 
 ## Tecnologias
 
